@@ -1,0 +1,736 @@
+{
+  "source": {
+    "title": "2023 年微博调休讨论",
+    "kind": "historical",
+    "description": "项目留档中的 2023 年微博「调休话题」评论 CSV",
+    "collected_on": null,
+    "posts": null,
+    "access": null,
+    "annotation_method": "固定抽样后，按统一规则逐条标注参考标签。"
+  },
+  "coverage": {
+    "from": "2023-04-10",
+    "to": "2023-04-29"
+  },
+  "cleaning": {
+    "input": 383,
+    "empty": 8,
+    "invalid_date": 0,
+    "out_of_window": 0,
+    "duplicate": 5,
+    "usable": 370
+  },
+  "seed": 42,
+  "reference": {
+    "sample": {
+      "积极": 10,
+      "中性": 37,
+      "消极": 73
+    },
+    "train": {
+      "积极": 7,
+      "中性": 26,
+      "消极": 51
+    },
+    "test": {
+      "积极": 3,
+      "中性": 11,
+      "消极": 22
+    }
+  },
+  "evaluation": {
+    "three_class": {
+      "logistic": {
+        "total": 36,
+        "agreement": 0.6944444444444444,
+        "macro_f1": 0.40952380952380957,
+        "scores": {
+          "积极": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "中性": {
+            "precision": 1.0,
+            "recall": 0.2727272727272727,
+            "f1": 0.42857142857142855,
+            "support": 11
+          },
+          "消极": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 22
+          }
+        },
+        "predicted_labels": [
+          "积极",
+          "中性",
+          "消极"
+        ],
+        "matrix": {
+          "积极": {
+            "积极": 0,
+            "中性": 0,
+            "消极": 3
+          },
+          "中性": {
+            "积极": 0,
+            "中性": 3,
+            "消极": 8
+          },
+          "消极": {
+            "积极": 0,
+            "中性": 0,
+            "消极": 22
+          }
+        }
+      },
+      "lexicon": {
+        "total": 36,
+        "agreement": 0.3888888888888889,
+        "macro_f1": 0.35943152454780364,
+        "scores": {
+          "积极": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "support": 3
+          },
+          "中性": {
+            "precision": 0.34375,
+            "recall": 1.0,
+            "f1": 0.5116279069767442,
+            "support": 11
+          },
+          "消极": {
+            "precision": 1.0,
+            "recall": 0.09090909090909091,
+            "f1": 0.16666666666666666,
+            "support": 22
+          }
+        },
+        "predicted_labels": [
+          "积极",
+          "中性",
+          "消极"
+        ],
+        "matrix": {
+          "积极": {
+            "积极": 1,
+            "中性": 2,
+            "消极": 0
+          },
+          "中性": {
+            "积极": 0,
+            "中性": 11,
+            "消极": 0
+          },
+          "消极": {
+            "积极": 1,
+            "中性": 19,
+            "消极": 2
+          }
+        }
+      }
+    },
+    "binary_subset": {
+      "logistic": {
+        "total": 25,
+        "agreement": 0.88,
+        "macro_f1": 0.46808510638297873,
+        "scores": {
+          "积极": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "消极": {
+            "precision": 0.88,
+            "recall": 1.0,
+            "f1": 0.9361702127659575,
+            "support": 22
+          }
+        },
+        "predicted_labels": [
+          "积极",
+          "消极"
+        ],
+        "matrix": {
+          "积极": {
+            "积极": 0,
+            "消极": 3
+          },
+          "消极": {
+            "积极": 0,
+            "消极": 22
+          }
+        }
+      },
+      "lexicon": {
+        "total": 25,
+        "agreement": 0.12,
+        "macro_f1": 0.2833333333333333,
+        "scores": {
+          "积极": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "support": 3
+          },
+          "消极": {
+            "precision": 1.0,
+            "recall": 0.09090909090909091,
+            "f1": 0.16666666666666666,
+            "support": 22
+          }
+        },
+        "predicted_labels": [
+          "积极",
+          "中性",
+          "消极"
+        ],
+        "matrix": {
+          "积极": {
+            "积极": 1,
+            "中性": 2,
+            "消极": 0
+          },
+          "消极": {
+            "积极": 1,
+            "中性": 19,
+            "消极": 2
+          }
+        }
+      },
+      "bayes": {
+        "total": 25,
+        "agreement": 0.88,
+        "macro_f1": 0.46808510638297873,
+        "scores": {
+          "积极": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "消极": {
+            "precision": 0.88,
+            "recall": 1.0,
+            "f1": 0.9361702127659575,
+            "support": 22
+          }
+        },
+        "predicted_labels": [
+          "积极",
+          "消极"
+        ],
+        "matrix": {
+          "积极": {
+            "积极": 0,
+            "消极": 3
+          },
+          "消极": {
+            "积极": 0,
+            "消极": 22
+          }
+        }
+      }
+    }
+  },
+  "distributions": {
+    "logistic": {
+      "积极": 7,
+      "中性": 50,
+      "消极": 313
+    },
+    "lexicon": {
+      "积极": 17,
+      "中性": 341,
+      "消极": 12
+    },
+    "bayes": {
+      "积极": 10,
+      "中性": 0,
+      "消极": 360
+    }
+  },
+  "daily": [
+    {
+      "date": "2023-04-10",
+      "total": 299,
+      "labels": {
+        "积极": 7,
+        "中性": 40,
+        "消极": 252
+      }
+    },
+    {
+      "date": "2023-04-11",
+      "total": 30,
+      "labels": {
+        "积极": 0,
+        "中性": 3,
+        "消极": 27
+      }
+    },
+    {
+      "date": "2023-04-12",
+      "total": 11,
+      "labels": {
+        "积极": 0,
+        "中性": 2,
+        "消极": 9
+      }
+    },
+    {
+      "date": "2023-04-13",
+      "total": 15,
+      "labels": {
+        "积极": 0,
+        "中性": 2,
+        "消极": 13
+      }
+    },
+    {
+      "date": "2023-04-14",
+      "total": 3,
+      "labels": {
+        "积极": 0,
+        "中性": 2,
+        "消极": 1
+      }
+    },
+    {
+      "date": "2023-04-17",
+      "total": 3,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 3
+      }
+    },
+    {
+      "date": "2023-04-19",
+      "total": 1,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 1
+      }
+    },
+    {
+      "date": "2023-04-21",
+      "total": 3,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 3
+      }
+    },
+    {
+      "date": "2023-04-22",
+      "total": 1,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 1
+      }
+    },
+    {
+      "date": "2023-04-23",
+      "total": 1,
+      "labels": {
+        "积极": 0,
+        "中性": 1,
+        "消极": 0
+      }
+    },
+    {
+      "date": "2023-04-24",
+      "total": 1,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 1
+      }
+    },
+    {
+      "date": "2023-04-26",
+      "total": 1,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 1
+      }
+    },
+    {
+      "date": "2023-04-29",
+      "total": 1,
+      "labels": {
+        "积极": 0,
+        "中性": 0,
+        "消极": 1
+      }
+    }
+  ],
+  "terms": [
+    {
+      "term": "调休",
+      "count": 137,
+      "documents": 117
+    },
+    {
+      "term": "一天",
+      "count": 75,
+      "documents": 69
+    },
+    {
+      "term": "五一",
+      "count": 55,
+      "documents": 45
+    },
+    {
+      "term": "放假",
+      "count": 45,
+      "documents": 38
+    },
+    {
+      "term": "周末",
+      "count": 32,
+      "documents": 28
+    },
+    {
+      "term": "五天",
+      "count": 26,
+      "documents": 23
+    },
+    {
+      "term": "单休",
+      "count": 23,
+      "documents": 21
+    },
+    {
+      "term": "假期",
+      "count": 20,
+      "documents": 19
+    },
+    {
+      "term": "上班",
+      "count": 19,
+      "documents": 16
+    },
+    {
+      "term": "放不起",
+      "count": 19,
+      "documents": 19
+    },
+    {
+      "term": "两天",
+      "count": 18,
+      "documents": 13
+    },
+    {
+      "term": "双休",
+      "count": 18,
+      "documents": 17
+    },
+    {
+      "term": "休息",
+      "count": 16,
+      "documents": 12
+    },
+    {
+      "term": "别放",
+      "count": 15,
+      "documents": 15
+    },
+    {
+      "term": "三天",
+      "count": 14,
+      "documents": 12
+    },
+    {
+      "term": "周六",
+      "count": 14,
+      "documents": 13
+    },
+    {
+      "term": "连休",
+      "count": 13,
+      "documents": 13
+    },
+    {
+      "term": "周日",
+      "count": 11,
+      "documents": 10
+    },
+    {
+      "term": "只放",
+      "count": 10,
+      "documents": 10
+    },
+    {
+      "term": "消费",
+      "count": 10,
+      "documents": 10
+    },
+    {
+      "term": "清明",
+      "count": 9,
+      "documents": 9
+    },
+    {
+      "term": "公司",
+      "count": 8,
+      "documents": 8
+    },
+    {
+      "term": "清明节",
+      "count": 8,
+      "documents": 8
+    },
+    {
+      "term": "安排",
+      "count": 7,
+      "documents": 7
+    },
+    {
+      "term": "建议",
+      "count": 7,
+      "documents": 7
+    },
+    {
+      "term": "法定",
+      "count": 7,
+      "documents": 6
+    },
+    {
+      "term": "两周",
+      "count": 6,
+      "documents": 6
+    },
+    {
+      "term": "取消",
+      "count": 6,
+      "documents": 5
+    },
+    {
+      "term": "只休",
+      "count": 6,
+      "documents": 6
+    },
+    {
+      "term": "开心",
+      "count": 6,
+      "documents": 6
+    },
+    {
+      "term": "七天",
+      "count": 5,
+      "documents": 4
+    },
+    {
+      "term": "不想",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "九天",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "喜欢",
+      "count": 5,
+      "documents": 4
+    },
+    {
+      "term": "大学生",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "天班",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "小时",
+      "count": 5,
+      "documents": 4
+    },
+    {
+      "term": "工作",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "提前",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "旅游",
+      "count": 5,
+      "documents": 5
+    },
+    {
+      "term": "不休",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "休息日",
+      "count": 4,
+      "documents": 3
+    },
+    {
+      "term": "六天",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "六日",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "出去玩",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "加班",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "周一",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "回家",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "天假",
+      "count": 4,
+      "documents": 3
+    },
+    {
+      "term": "快乐",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "愿意",
+      "count": 4,
+      "documents": 3
+    },
+    {
+      "term": "期待",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "游玩",
+      "count": 4,
+      "documents": 3
+    },
+    {
+      "term": "烦死",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "补班",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "规划",
+      "count": 4,
+      "documents": 3
+    },
+    {
+      "term": "调来调去",
+      "count": 4,
+      "documents": 4
+    },
+    {
+      "term": "不行",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "五一一天",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "免费",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "劳动节",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "十几天",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "国庆",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "工资",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "影响",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "打乱",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "拉动",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "文旅部",
+      "count": 3,
+      "documents": 2
+    },
+    {
+      "term": "时间",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "月初",
+      "count": 3,
+      "documents": 3
+    },
+    {
+      "term": "来回",
+      "count": 3,
+      "documents": 3
+    }
+  ]
+}

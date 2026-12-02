@@ -1,0 +1,4 @@
+-r requirements.txt
+matplotlib==3.11.2
+scikit-learn==1.7.2
+wordcloud==1.9.4

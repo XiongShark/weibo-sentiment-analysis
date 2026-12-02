@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2023 年微博调休讨论</title>
+  <link rel="stylesheet" href="assets/case.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-bar">
+    <span class="brand">微博情感分析</span>
+    <nav aria-label="报告导航"><a href="#distribution">情感分布</a><a href="#evaluation">模型评估</a><a href="legacy.html">项目沿革</a></nav>
+  </div>
+</header>
+<main><div class="hero">
+  <div class="wrap">
+    <p class="coverage">2023-04-10 至 2023-04-29</p>
+    <h1>2023 年微博调休讨论</h1>
+    <p class="deck">用三套方法分析同一批评论，观察情感分布、讨论高峰与模型分歧。</p>
+    <dl class="metrics">
+      <div><dt>有效评论</dt><dd>370 <span>条</span></dd></div>
+      <div><dt>逻辑回归预测最多的标签</dt><dd>消极 <span>84.6%</span></dd></div>
+      <div><dt>留出评估</dt><dd>36 <span>条</span></dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap report">
+  <section id="distribution" class="panel">
+  <h2>情感分布</h2>
+  <p>三套方法使用同一批评论。朴素贝叶斯输出积极与消极，词典和逻辑回归同时考虑中性。</p>
+  <div class="key"><span><i class="positive"></i>积极</span><span><i class="neutral"></i>中性</span><span><i class="negative"></i>消极</span></div>
+  <img class="chart" src="assets/distribution.png" width="1440" height="488" alt="三套方法的情感标签占比，具体条数见下表">
+  <div class="table-scroll"><table class=""><thead><tr><th scope="col">方法</th><th scope="col">积极</th><th scope="col">中性</th><th scope="col">消极</th></tr></thead><tbody><tr><th scope="row">字符 TF-IDF + 逻辑回归</th><td>7 条 <small>1.9%</small></td><td>50 条 <small>13.5%</small></td><td>313 条 <small>84.6%</small></td></tr><tr><th scope="row">情感词典</th><td>17 条 <small>4.6%</small></td><td>341 条 <small>92.2%</small></td><td>12 条 <small>3.2%</small></td></tr><tr><th scope="row">朴素贝叶斯</th><td>10 条 <small>2.7%</small></td><td>—</td><td>360 条 <small>97.3%</small></td></tr></tbody></table></div>
+</section>
+  <section id="timeline" class="panel">
+  <h2>每日评论量与情感趋势</h2>
+  <p><strong>2023-04-10</strong> 有 <strong>299 条</strong>评论，占整批样本的 <strong>80.8%</strong>。每日情感占比来自逻辑回归预测，无评论日留空。</p>
+  <img class="chart" src="assets/timeline.png" width="1440" height="816" alt="上图为每日样本条数，下图为逻辑回归的每日情感预测占比">
+  <details><summary>查看每日样本数和标签条数</summary><div class="table-scroll"><table class=""><thead><tr><th scope="col">日期</th><th scope="col">评论数</th><th scope="col">积极</th><th scope="col">中性</th><th scope="col">消极</th></tr></thead><tbody><tr><th scope="row">2023-04-10</th><td>299</td><td>7</td><td>40</td><td>252</td></tr><tr><th scope="row">2023-04-11</th><td>30</td><td>0</td><td>3</td><td>27</td></tr><tr><th scope="row">2023-04-12</th><td>11</td><td>0</td><td>2</td><td>9</td></tr><tr><th scope="row">2023-04-13</th><td>15</td><td>0</td><td>2</td><td>13</td></tr><tr><th scope="row">2023-04-14</th><td>3</td><td>0</td><td>2</td><td>1</td></tr><tr><th scope="row">2023-04-17</th><td>3</td><td>0</td><td>0</td><td>3</td></tr><tr><th scope="row">2023-04-19</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">2023-04-21</th><td>3</td><td>0</td><td>0</td><td>3</td></tr><tr><th scope="row">2023-04-22</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">2023-04-23</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">2023-04-24</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">2023-04-26</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">2023-04-29</th><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></details>
+</section>
+  <section id="terms" class="panel">
+  <h2>评论词云</h2>
+  <p>字号反映词频。每个词至少出现在两条评论中，展示词项经过停用词过滤和筛选，最多收录 120 个。</p>
+  <div class="word-layout">
+    <figure>
+      <img class="chart" src="assets/wordcloud.png" width="1440" height="720" alt="评论中的中文高频词词云，具体排行在旁边">
+      <figcaption>本图从 71 个符合条件的词项生成</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="rankings"><thead><tr><th scope="col">高频词</th><th scope="col">出现次数</th><th scope="col">评论数</th></tr></thead><tbody><tr><th scope="row">调休</th><td>137</td><td>117</td></tr><tr><th scope="row">一天</th><td>75</td><td>69</td></tr><tr><th scope="row">五一</th><td>55</td><td>45</td></tr><tr><th scope="row">放假</th><td>45</td><td>38</td></tr><tr><th scope="row">周末</th><td>32</td><td>28</td></tr><tr><th scope="row">五天</th><td>26</td><td>23</td></tr><tr><th scope="row">单休</th><td>23</td><td>21</td></tr><tr><th scope="row">假期</th><td>20</td><td>19</td></tr><tr><th scope="row">上班</th><td>19</td><td>16</td></tr><tr><th scope="row">放不起</th><td>19</td><td>19</td></tr><tr><th scope="row">两天</th><td>18</td><td>13</td></tr><tr><th scope="row">双休</th><td>18</td><td>17</td></tr></tbody></table></div>
+  </div>
+</section>
+  <section id="evaluation" class="panel">
+  <h2>留出评估</h2>
+  <div class="table-scroll"><table class=""><thead><tr><th scope="col">分组</th><th scope="col">积极</th><th scope="col">中性</th><th scope="col">消极</th><th scope="col">合计</th></tr></thead><tbody><tr><th scope="row">参考标签</th><td>10</td><td>37</td><td>73</td><td>120</td></tr><tr><th scope="row">训练</th><td>7</td><td>26</td><td>51</td><td>84</td></tr><tr><th scope="row">留出评估</th><td>3</td><td>11</td><td>22</td><td>36</td></tr></tbody></table></div>
+  <h3>三分类对照</h3>
+  <div class="table-scroll"><table class=""><thead><tr><th scope="col">方法</th><th scope="col">样本数</th><th scope="col">参考标签一致率</th><th scope="col">Macro‑F1</th></tr></thead><tbody><tr><th scope="row">字符 TF-IDF + 逻辑回归</th><td>36</td><td>69.4%</td><td>0.410</td></tr><tr><th scope="row">情感词典</th><td>36</td><td>38.9%</td><td>0.359</td></tr></tbody></table></div>
+  <p>逻辑回归在留出集中识别出 0/3 条积极参考样本。</p>
+  <div class="matrix-grid"><article><h4>字符 TF-IDF + 逻辑回归</h4><div class="table-scroll"><table class="matrix"><thead><tr><th scope="col">参考标签 ↓ / 预测 →</th><th scope="col">积极</th><th scope="col">中性</th><th scope="col">消极</th></tr></thead><tbody><tr><th scope="row">积极（3）</th><td><span class="matrix-cell" style="--weight:0.00">0</span></td><td><span class="matrix-cell" style="--weight:0.00">0</span></td><td><span class="matrix-cell" style="--weight:1.00">3</span></td></tr><tr><th scope="row">中性（11）</th><td><span class="matrix-cell" style="--weight:0.00">0</span></td><td><span class="matrix-cell" style="--weight:0.27">3</span></td><td><span class="matrix-cell" style="--weight:0.73">8</span></td></tr><tr><th scope="row">消极（22）</th><td><span class="matrix-cell" style="--weight:0.00">0</span></td><td><span class="matrix-cell" style="--weight:0.00">0</span></td><td><span class="matrix-cell" style="--weight:1.00">22</span></td></tr></tbody></table></div></article><article><h4>情感词典</h4><div class="table-scroll"><table class="matrix"><thead><tr><th scope="col">参考标签 ↓ / 预测 →</th><th scope="col">积极</th><th scope="col">中性</th><th scope="col">消极</th></tr></thead><tbody><tr><th scope="row">积极（3）</th><td><span class="matrix-cell" style="--weight:0.33">1</span></td><td><span class="matrix-cell" style="--weight:0.67">2</span></td><td><span class="matrix-cell" style="--weight:0.00">0</span></td></tr><tr><th scope="row">中性（11）</th><td><span class="matrix-cell" style="--weight:0.00">0</span></td><td><span class="matrix-cell" style="--weight:1.00">11</span></td><td><span class="matrix-cell" style="--weight:0.00">0</span></td></tr><tr><th scope="row">消极（22）</th><td><span class="matrix-cell" style="--weight:0.05">1</span></td><td><span class="matrix-cell" style="--weight:0.86">19</span></td><td><span class="matrix-cell" style="--weight:0.09">2</span></td></tr></tbody></table></div></article></div>
+  <h3>正负样本上的对照</h3>
+  <p>评估使用积极和消极的留出样本，预测为中性计作不一致。</p>
+  <div class="table-scroll"><table class=""><thead><tr><th scope="col">方法</th><th scope="col">样本数</th><th scope="col">参考标签一致率</th><th scope="col">Macro‑F1</th></tr></thead><tbody><tr><th scope="row">字符 TF-IDF + 逻辑回归</th><td>25</td><td>88.0%</td><td>0.468</td></tr><tr><th scope="row">情感词典</th><td>25</td><td>12.0%</td><td>0.283</td></tr><tr><th scope="row">朴素贝叶斯</th><td>25</td><td>88.0%</td><td>0.468</td></tr></tbody></table></div>
+  <h3>逻辑回归中最常见的标签分歧</h3>
+  <ul><li>参考为<strong>中性</strong>、预测为<strong>消极</strong>的有 8 条。</li><li>参考为<strong>积极</strong>、预测为<strong>消极</strong>的有 3 条。</li></ul>
+</section>
+  <section id="method" class="panel">
+  <h2>数据来源与分析方法</h2>
+  <p>项目留档中的 2023 年微博「调休话题」评论 CSV。统计日期统一为北京时间。</p>
+  <div class="table-scroll"><table class=""><thead><tr><th scope="col">清洗步骤</th><th scope="col">条数</th></tr></thead><tbody><tr><th scope="row">读入的评论</th><td>383</td></tr><tr><th scope="row">清洗后无文本</th><td>8</td></tr><tr><th scope="row">日期无法解析</th><td>0</td></tr><tr><th scope="row">重复文本</th><td>5</td></tr><tr><th scope="row">最终进入分析</th><td>370</td></tr></tbody></table></div>
+  <p>统一 Unicode 和空白，移除 HTML 标记、链接和提及。去重时忽略剩余空白，保留每组首条有效记录。</p>
+  <p>固定抽样后，按统一规则逐条标注参考标签。 随机种子为 42。按参考类别分别约 70% 训练、30% 留出。字符 TF-IDF 仅在训练分区学习 2–4 字符片段，逻辑回归使用类别平衡权重。</p>
+  <p>情感词典按情感词、程度词、否定词和转折打分。这里使用演示词表作为规则基线。贝叶斯沿用 Jieba 分词和词频评分，并用训练分区的正负子集重新训练。</p>
+  <p>标签描述评论对当前调休安排的态度。没有明确态度的提问、陈述或无关内容标为中性。</p>
+  <p><a href="summary.json">查看汇总数据 JSON</a></p>
+</section>
+  
+</div></main>
+</body>
+</html>

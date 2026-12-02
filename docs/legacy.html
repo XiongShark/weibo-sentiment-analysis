@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目沿革 | 微博情感分析</title>
+  <link rel="stylesheet" href="assets/case.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-bar">
+    <span class="brand">微博情感分析</span>
+    <nav aria-label="页面导航"><a href="index.html">返回 2023 年调休案例</a></nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>项目沿革</h1>
+      <p class="deck">从 2023 年技术文档中的桌面分析流程，到可复跑的微博评论案例研究。</p>
+    </div>
+  </div>
+  <div class="wrap report">
+    <section class="panel">
+      <h2>早期系统的流程</h2>
+      <p>根据 2023 年技术文档的总体设计和实现章节重绘。</p>
+      <ol class="flow" aria-label="早期系统的四个步骤">
+        <li><strong>数据获取</strong><span>从微博话题获取评论并保存为 CSV，也用过外部评论集训练。</span></li>
+        <li><strong>文本预处理</strong><span>中文分词、去停用词，并用情感词典计算情感得分。</span></li>
+        <li><strong>分类器</strong><span>提取词频特征，训练朴素贝叶斯并评估分类结果。</span></li>
+        <li><strong>桌面界面</strong><span>从窗口导入评论，用分布图、趋势和词云呈现结果。</span></li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h2>当时的实现</h2>
+      <ul class="history">
+        <li><strong>词典标注。</strong>使用正负情感词、程度词和否定词打分，为分类提供规则基线。文档也讨论了用词典分数筛选训练样本的做法。</li>
+        <li><strong>朴素贝叶斯。</strong>用词表计数构建特征，训练后输出正负情感类别。报告展示了特征构建和评估的实现过程。</li>
+        <li><strong>桌面导入与可视化。</strong>界面提供文件选择、数据分析按钮和结果视图，把预测接到分布、日趋势和词云。</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>两份分析材料</h2>
+      <p>原报告第 3.4 节的部分可视化围绕「大学生第一份工作工资」相关热搜。这里的 2023 年调休案例使用留档中独立保存的「调休话题」评论 CSV，并重新生成统计和评估。</p>
+      <p>升级版将清洗、模型对比和离线报告放进同一条命令。新版的留出样本、标签定义和评估方法随案例说明公布。</p>
+      <p><a href="index.html#method">查看调休案例的数据与方法</a></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
