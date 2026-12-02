@@ -2,7 +2,7 @@
 
 这个项目分析微博评论中的情感倾向，比较朴素贝叶斯、情感词典和基于字符级 TF‑IDF 的逻辑回归。数据集来自 2023 年 4 月的微博调休话题，共有 370 条有效评论。
 
-[分析报告](docs/index.html) · [系统设计](docs/legacy.html) · [汇总数据](docs/summary.json)
+[分析报告](https://xiongshark.github.io/weibo-sentiment-analysis/) · [系统设计](docs/legacy.html) · [汇总数据](docs/summary.json)
 
 ![朴素贝叶斯、情感词典和逻辑回归对同批微博评论给出的预测占比](docs/assets/distribution.png)
 
