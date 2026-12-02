@@ -54,7 +54,7 @@ def distribution_section(summary):
     )
     return f"""<section id="distribution" class="panel">
   <h2>情感分布</h2>
-  <p>三套方法使用同一批评论。朴素贝叶斯输出积极与消极，词典和逻辑回归同时考虑中性。</p>
+  <p>朴素贝叶斯将评论分为积极和消极，情感词典与逻辑回归还会识别中性评论。</p>
   <div class="key">{key}</div>
   <img class="chart" src="assets/distribution.png" width="1440" height="488" alt="三套方法的情感标签占比，具体条数见下表">
   {details}
@@ -77,17 +77,17 @@ def trend_section(summary):
 
 def terms_section(terms):
     if not terms:
-        return """<section class="panel" id="terms"><h2>评论词云</h2><p>样本中可展示的高频词不足。</p></section>"""
+        return """<section class="panel" id="terms"><h2>评论词云</h2><p>暂无词云数据。</p></section>"""
     rankings = table(("高频词", "出现次数", "评论数"), [
         (row["term"], row["count"], row["documents"]) for row in terms[:12]
     ], "rankings")
     return f"""<section id="terms" class="panel">
   <h2>评论词云</h2>
-  <p>字号反映词频。每个词至少出现在两条评论中，展示词项经过停用词过滤和筛选，最多收录 120 个。</p>
+  <p>词出现得越频繁，字号越大。图中的词至少出现在两条评论里。</p>
   <div class="word-layout">
     <figure>
       <img class="chart" src="assets/wordcloud.png" width="1440" height="720" alt="评论中的中文高频词词云，具体排行在旁边">
-      <figcaption>本图从 {len(terms)} 个符合条件的词项生成</figcaption>
+      <figcaption>{len(terms)} 个高频词</figcaption>
     </figure>
     {rankings}
   </div>
@@ -147,15 +147,11 @@ def evaluation_section(summary, private_examples):
         for actual, predicted, count in errors[:3]
     )
     error_text = f"<ul>{error_rows}</ul>" if errors else "<p>这组留出样本在两套标签间一致。</p>"
-    positive = logistic["scores"]["积极"]["support"]
-    correct_positive = logistic["matrix"]["积极"]["积极"]
-    positive_note = f"<p>逻辑回归在留出集中识别出 {correct_positive}/{positive} 条积极参考样本。</p>"
     return f"""<section id="evaluation" class="panel">
   <h2>留出评估</h2>
   {supports}
   <h3>三分类对照</h3>
   {table(headings, evaluation_rows(three))}
-  {positive_note}
   <div class="matrix-grid">{matrices}</div>
   <h3>正负样本上的对照</h3>
   <p>评估使用积极和消极的留出样本，预测为中性计作不一致。</p>
@@ -176,7 +172,7 @@ def private_sections(comments, predictions, split, references, result):
         ])
     details = (
         '<section id="details" class="panel"><h2>逐条预测</h2>'
-        '<p>本地分析视图，包含评论原文。按日期和输入顺序展示。</p><details>'
+        '<p>结果按日期和输入顺序排列。</p><details>'
         f'<summary>展开全部 {len(overview)} 条结果</summary>'
         + table(("日期", "原文", "逻辑回归", "词典", "贝叶斯", "参考标签", "分组"),
                 overview, "private-rows") + "</details></section>"
@@ -216,9 +212,9 @@ def methods_section(summary, docs):
   <h2>数据来源与分析方法</h2>
   <p>{escape(source["description"])}。统计日期统一为北京时间。</p>{collected}
   {table(("清洗步骤", "条数"), rows)}
-  <p>统一 Unicode 和空白，移除 HTML 标记、链接和提及。去重时忽略剩余空白，保留每组首条有效记录。</p>
-  <p>{escape(source["annotation_method"])} 随机种子为 {summary["seed"]}。按参考类别分别约 70% 训练、30% 留出。字符 TF-IDF 仅在训练分区学习 2–4 字符片段，逻辑回归使用类别平衡权重。</p>
-  <p>情感词典按情感词、程度词、否定词和转折打分。这里使用演示词表作为规则基线。贝叶斯沿用 Jieba 分词和词频评分，并用训练分区的正负子集重新训练。</p>
+  <p>清洗时统一字符格式和空白，去掉 HTML 标记、链接和提及。重复评论保留第一条有效记录。</p>
+  <p>{escape(source["annotation_method"])} 每个类别约 70% 用于训练，30% 用于评估。逻辑回归使用长度为 2–4 个字符的 TF-IDF 特征和类别平衡权重。抽样与划分使用种子 {summary["seed"]}。</p>
+  <p>情感词典结合情感词、程度词、否定词和转折打分。朴素贝叶斯以 Jieba 分词后的词频为特征，用训练集中的正负样本拟合。</p>
   <p>标签描述评论对当前调休安排的态度。没有明确态度的提问、陈述或无关内容标为中性。</p>
   {docs}
 </section>"""
@@ -234,7 +230,7 @@ def render_case(summary, *, public, comments=(), predictions=None, split=None, r
     test_size = sum(summary["reference"]["test"].values())
     nav = '<a href="#distribution">情感分布</a><a href="#evaluation">模型评估</a>'
     if legacy_link:
-        nav += f'<a href="{escape(legacy_link, quote=True)}">项目沿革</a>'
+        nav += f'<a href="{escape(legacy_link, quote=True)}">系统设计</a>'
     details, examples = "", ""
     if not public:
         details, examples = private_sections(
@@ -246,7 +242,7 @@ def render_case(summary, *, public, comments=(), predictions=None, split=None, r
   <div class="wrap">
     <p class="coverage">{coverage["from"]} 至 {coverage["to"]}</p>
     <h1>{escape(title)}</h1>
-    <p class="deck">用三套方法分析同一批评论，观察情感分布、讨论高峰与模型分歧。</p>
+    <p class="deck">对比朴素贝叶斯、情感词典和逻辑回归的分析结果。</p>
     <dl class="metrics">
       <div><dt>有效评论</dt><dd>{total} <span>条</span></dd></div>
       <div><dt>逻辑回归预测最多的标签</dt><dd>{leading_label} <span>{leading_counts[leading_label] / total:.1%}</span></dd></div>

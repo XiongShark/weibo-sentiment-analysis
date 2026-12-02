@@ -1,12 +1,12 @@
 {
   "source": {
-    "title": "2023 年微博调休讨论",
+    "title": "微博调休评论情感分析",
     "kind": "historical",
-    "description": "项目留档中的 2023 年微博「调休话题」评论 CSV",
+    "description": "数据集来自 2023 年 4 月的微博调休话题",
     "collected_on": null,
     "posts": null,
     "access": null,
-    "annotation_method": "固定抽样后，按统一规则逐条标注参考标签。"
+    "annotation_method": "从评论中抽取样本，按统一规则标注情感。"
   },
   "coverage": {
     "from": "2023-04-10",
